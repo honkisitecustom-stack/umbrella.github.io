@@ -1,0 +1,139 @@
+/* ベース：中央配置（水平・垂直）＋背景透過も可 */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  align-items: center;      /* 垂直センター */
+  justify-content: center;  /* 水平センター */
+  background: #fff;         /* 透過にしたいなら transparent */
+  font-family: "Noto Sans JP", system-ui, -apple-system, "Segoe UI",
+               "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #0a0a0a;
+}
+
+/* --- レスポンシブ縮小のキモ ----------------------------------
+   画面幅が狭いほど文字・余白を自動縮小（JSなしで4列維持） */
+:root {
+  /* ベースのタイポサイズを viewport に追随させる */
+  --fz: clamp(12px, 1.1vw, 16px);
+  --radius: clamp(10px, 1.4vw, 18px);
+  --gap: clamp(8px, 1.2vw, 20px);
+  --pad: clamp(12px, 1.2vw, 24px);
+  --shadow: 6px 6px 18px rgba(0,0,0,0.15);
+  --primary: #004ca0; /* 依頼でよく使う紺系 */
+}
+
+.wrap {
+  width: min(1200px, 96vw);  /* PCは最大1200、スマホは画面幅に収まる */
+  padding: var(--pad);
+  box-sizing: border-box;
+}
+
+/* ヒーロー */
+.hero {
+  text-align: center;
+  margin: 0 0 calc(var(--gap) * 2);
+}
+.hero-title {
+  margin: 0 0 var(--gap);
+  font-weight: 800;
+  font-size: clamp(22px, 3.8vw, 44px);
+  letter-spacing: 0.02em;
+}
+.hero-lead {
+  margin: 0 0 calc(var(--gap) * 1.5);
+  font-size: clamp(14px, 1.4vw, 18px);
+  line-height: 1.8;
+  opacity: 0.9;
+}
+.hero-cta {
+  display: inline-block;
+  padding: calc(var(--pad) * 0.7) calc(var(--pad) * 1.2);
+  border-radius: 9999px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(14px, 1.3vw, 18px);
+  box-shadow: var(--shadow);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.hero-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 8px 10px 22px rgba(0,0,0,0.18);
+}
+
+/* 4列グリッド（スマホでも4列のまま、文字・要素が縮小する） */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0 0 calc(var(--gap) * 2);
+}
+.card {
+  background: #ffffff;
+  border-radius: var(--radius);
+  padding: calc(var(--pad) * 1.2);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.card h3 {
+  margin: 0 0 calc(var(--gap) * 0.8);
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 700;
+}
+.card p {
+  margin: 0;
+  font-size: var(--fz);
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* ギャラリー（任意） */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin: 0 0 calc(var(--gap) * 2);
+}
+.tile {
+  background: #f4f6fb;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: var(--radius);
+  padding: calc(var(--pad) * 2);
+  text-align: center;
+  font-weight: 600;
+  font-size: clamp(14px, 1.3vw, 18px);
+  color: #233;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  margin: 0 0 calc(var(--gap) * 2.2);
+}
+.cta h2 {
+  margin: 0 0 var(--gap);
+  font-size: clamp(18px, 2.6vw, 32px);
+  font-weight: 800;
+}
+.cta p {
+  margin: 0 0 calc(var(--gap) * 1.2);
+  font-size: var(--fz);
+  opacity: 0.9;
+}
+
+/* フッター */
+.footer {
+  text-align: center;
+  opacity: 0.7;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+/* 重要メモ：
+   - 4列は常に repeat(4,1fr) で維持
+   - 字サイズや余白は vw を使った clamp() で全体が縮小
+   - これによりスマホでも“4列のまま”崩れず読める */
